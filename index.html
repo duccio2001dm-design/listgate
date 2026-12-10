@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Listgate – Prima la lista, poi i social</title>
+<meta name="description" content="Listgate blocca le app che ti distraggono finché non completi la lista di oggi. Per iPhone.">
+<meta name="theme-color" content="#07080e">
+<link rel="icon" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:title" content="Listgate – Prima la lista, poi i social">
+<meta property="og:description" content="Le app che ti distraggono restano chiuse finché non completi la tua lista.">
+<meta property="og:image" content="icon.png">
+<style>
+  :root{
+    --bg:#07080e; --card:#11131d; --line:#20233a;
+    --t1:#eef0f7; --t2:#a3a6b8; --t3:#6c6f82;
+    --mint:#5ff2cc; --azure:#5aa8ff; --violet:#9b7bff;
+    --grad:linear-gradient(135deg,#5ff2cc 0%,#5aa8ff 55%,#9b7bff 100%);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;overflow-x:hidden}
+  body{overflow-x:hidden;margin:0;background:var(--bg);color:var(--t1);font:17px/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Rounded","Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+  a{color:var(--mint);text-decoration:none}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+  nav{display:flex;align-items:center;justify-content:space-between;padding:22px 0}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;color:var(--t1)}
+  .brand img{width:34px;height:34px;border-radius:9px}
+  .lang{display:flex;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px}
+  .lang button{border:0;background:none;color:var(--t2);font:inherit;font-size:13px;font-weight:700;padding:5px 11px;border-radius:999px;cursor:pointer}
+  .lang button.on{background:rgba(95,242,204,.14);color:var(--mint)}
+
+  .hero{position:relative;text-align:center;padding:56px 0 40px}
+  .hero::before{content:"";position:absolute;inset:-120px -40px auto;height:560px;background:radial-gradient(50% 55% at 50% 40%,rgba(155,123,255,.28),transparent 70%);z-index:-1}
+  .hero img{width:132px;height:132px;border-radius:30px;box-shadow:0 22px 60px rgba(90,168,255,.35)}
+  h1{font-size:clamp(38px,7vw,64px);line-height:1.05;letter-spacing:-1.5px;margin:28px 0 16px}
+  h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lead{font-size:clamp(18px,2.4vw,21px);color:var(--t2);max-width:640px;margin:0 auto 30px}
+  .badge{display:inline-flex;align-items:center;gap:10px;background:#fff;color:#000;border-radius:14px;padding:11px 20px;font-weight:700;font-size:16px}
+  .badge svg{width:22px;height:22px}
+  .soon{display:block;margin-top:12px;color:var(--t3);font-size:14px}
+
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:56px 0}
+  .step{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:26px}
+  .num{width:38px;height:38px;border-radius:50%;background:var(--grad);color:#07080e;font-weight:900;display:grid;place-items:center;margin-bottom:16px}
+  .step h3{margin:0 0 6px;font-size:19px}
+  .step p{margin:0;color:var(--t2);font-size:15px}
+
+  .section-title{text-align:center;font-size:clamp(28px,4vw,38px);letter-spacing:-.8px;margin:80px 0 10px}
+  .section-sub{text-align:center;color:var(--t2);margin:0 auto 34px;max-width:560px}
+  .features{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+  .feat{display:flex;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px}
+  .ico{flex:none;width:44px;height:44px;border-radius:13px;background:rgba(95,242,204,.1);display:grid;place-items:center;font-size:22px}
+  .feat h3{margin:0 0 4px;font-size:17px}
+  .feat p{margin:0;color:var(--t2);font-size:15px}
+
+  .pro{margin:80px 0 0;background:linear-gradient(160deg,rgba(95,242,204,.10),rgba(155,123,255,.12));border:1px solid rgba(95,242,204,.25);border-radius:30px;padding:40px;text-align:center}
+  .pro h2{margin:0 0 8px;font-size:clamp(26px,4vw,34px)}
+  .pro p{color:var(--t2);margin:0 auto 22px;max-width:560px}
+  .plans{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .plan{background:rgba(7,8,14,.55);border:1px solid var(--line);border-radius:20px;padding:20px 26px;min-width:210px;flex:1 1 210px;max-width:300px}
+  .plan b,.plan small,.plan .tag{display:block}
+  .plan .tag{width:max-content;margin:0 auto 8px}
+  .plan b{display:block;font-size:26px}
+  .plan small{color:var(--t2)}
+  .tag{display:inline-block;margin-bottom:8px;background:var(--mint);color:#07080e;font-size:11px;font-weight:900;letter-spacing:.6px;padding:4px 9px;border-radius:999px}
+
+  .privacy{display:flex;gap:18px;align-items:center;justify-content:center;flex-wrap:wrap;margin:70px 0 0;color:var(--t2);font-size:15px}
+  .privacy span{display:inline-flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:9px 16px}
+
+  footer{border-top:1px solid var(--line);margin-top:80px;padding:28px 0 48px;color:var(--t3);font-size:14px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  footer nav{padding:0;gap:16px 20px;display:flex;flex-wrap:wrap}
+  footer a{color:var(--t2)}
+
+  body:not(.en) [data-en]{display:none}
+  body.en [data-it]{display:none}
+
+  @media (max-width:760px){
+    .steps,.features{grid-template-columns:1fr}
+    .pro{padding:30px 20px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <a class="brand" href="./"><img src="icon.png" alt="">Listgate</a>
+    <div class="lang"><button id="b-it" onclick="setLang('it')">IT</button><button id="b-en" onclick="setLang('en')">EN</button></div>
+  </nav>
+
+  <header class="hero">
+    <img src="icon.png" alt="Icona di Listgate">
+    <h1 data-it>Prima la lista.<br><span>Poi i social.</span></h1>
+    <h1 data-en>List first.<br><span>Then scroll.</span></h1>
+    <p class="lead" data-it>Listgate blocca le app che ti distraggono finché non completi le cose importanti di oggi. Appena finisci, si sbloccano da sole.</p>
+    <p class="lead" data-en>Listgate blocks the apps that distract you until you finish what matters today. The moment you're done, they unlock on their own.</p>
+    <span class="badge"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.37 12.6c.02 2.43 2.13 3.24 2.16 3.25-.02.06-.34 1.15-1.11 2.28-.67.98-1.36 1.95-2.45 1.97-1.07.02-1.42-.63-2.64-.63-1.23 0-1.61.61-2.62.65-1.06.04-1.86-1.06-2.53-2.03-1.38-2-2.43-5.65-1.02-8.11.7-1.22 1.95-1.99 3.31-2.01 1.04-.02 2.01.7 2.64.7.63 0 1.81-.86 3.05-.74.52.02 1.98.21 2.92 1.59-.08.05-1.74 1.02-1.71 3.08M14.36 4.48c.56-.68.94-1.62.83-2.56-.81.03-1.79.54-2.37 1.21-.52.6-.97 1.56-.85 2.48.9.07 1.82-.46 2.39-1.13"/></svg><span data-it>Per iPhone</span><span data-en>For iPhone</span></span>
+    <span class="soon" data-it>In arrivo su App Store</span>
+    <span class="soon" data-en>Coming soon to the App Store</span>
+  </header>
+
+  <section class="steps">
+    <div class="step"><div class="num">1</div>
+      <h3 data-it>Scrivi la lista</h3><h3 data-en>Write your list</h3>
+      <p data-it>Studiare, allenarti, leggere, suonare. Ogni attività con il suo tempo e i suoi giorni.</p>
+      <p data-en>Study, train, read, practice. Each task with its own time and days.</p></div>
+    <div class="step"><div class="num">2</div>
+      <h3 data-it>Inizia la giornata</h3><h3 data-en>Start your day</h3>
+      <p data-it>Un tocco e le app che scegli si chiudono. Instagram, TikTok, giochi: tutto in pausa.</p>
+      <p data-en>One tap and the apps you choose lock. Social, videos, games: all on hold.</p></div>
+    <div class="step"><div class="num">3</div>
+      <h3 data-it>Finisci, e si sblocca</h3><h3 data-en>Finish, and it unlocks</h3>
+      <p data-it>Completa la lista con il timer a cerchio: le app tornano libere da sole. A mezzanotte si riparte.</p>
+      <p data-en>Complete your list with the circular timer and your apps come back. At midnight, a fresh start.</p></div>
+  </section>
+
+  <h2 class="section-title" data-it>Fatta per chi vuole davvero finire</h2>
+  <h2 class="section-title" data-en>Made for people who want to finish</h2>
+  <p class="section-sub" data-it>Niente motivazione finta. Solo una regola semplice che funziona.</p>
+  <p class="section-sub" data-en>No fake motivation. Just one simple rule that works.</p>
+
+  <section class="features">
+    <div class="feat"><div class="ico">⏱️</div><div>
+      <h3 data-it>Timer a cerchio</h3><h3 data-en>Circular timer</h3>
+      <p data-it>Ogni attività ha il suo tempo. Il timer continua anche a telefono bloccato.</p>
+      <p data-en>Every task has its own time. The timer keeps going even with your phone locked.</p></div></div>
+    <div class="feat"><div class="ico">🛑</div><div>
+      <h3 data-it>Un tasto rosso, ma non facile</h3><h3 data-en>A red button, but not an easy one</h3>
+      <p data-it>Puoi mollare, ma Listgate prova a farti cambiare idea: un messaggio, dieci secondi, una conferma.</p>
+      <p data-en>You can quit, but Listgate tries to change your mind: a message, ten seconds, a confirmation.</p></div></div>
+    <div class="feat"><div class="ico">🔥</div><div>
+      <h3 data-it>Serie e statistiche</h3><h3 data-en>Streaks and stats</h3>
+      <p data-it>Calendario giorno per giorno, serie di giorni completati e la tua attività più costante.</p>
+      <p data-en>Day-by-day calendar, completed-day streaks and your most consistent habit.</p></div></div>
+    <div class="feat"><div class="ico">🔔</div><div>
+      <h3 data-it>Promemoria intelligenti</h3><h3 data-en>Smart reminders</h3>
+      <p data-it>Ti ricorda cosa manca la sera e ti avvisa prima di perdere la serie. Solo quando serve.</p>
+      <p data-en>Reminds you what's left in the evening and before you lose your streak. Only when it matters.</p></div></div>
+    <div class="feat"><div class="ico">📱</div><div>
+      <h3 data-it>Widget</h3><h3 data-en>Widgets</h3>
+      <p data-it>Su Home e schermata di blocco: quante cose mancano, il timer che scorre, il lucchetto.</p>
+      <p data-en>On your Home and Lock Screen: what's left, the running timer, the lock.</p></div></div>
+    <div class="feat"><div class="ico">🌍</div><div>
+      <h3 data-it>In 9 lingue</h3><h3 data-en>In 9 languages</h3>
+      <p data-it>Italiano, inglese, spagnolo, francese, tedesco, portoghese, giapponese, coreano e cinese.</p>
+      <p data-en>English, Italian, Spanish, French, German, Portuguese, Japanese, Korean and Chinese.</p></div></div>
+  </section>
+
+  <section class="pro">
+    <h2>Listgate Pro</h2>
+    <p data-it>Il blocco delle app, le statistiche complete e tutti i temi di colore. Prova gratis per 7 giorni.</p>
+    <p data-en>App blocking, full stats and every color theme. Try it free for 7 days.</p>
+    <div class="plans">
+      <div class="plan"><span class="tag" data-it>2 MESI GRATIS</span><span class="tag" data-en>2 MONTHS FREE</span><b data-it>49,99 € / anno</b><b data-en>€49.99 / year</b><small data-it>7 giorni di prova gratuita</small><small data-en>7-day free trial</small></div>
+      <div class="plan"><span class="tag" style="visibility:hidden">·</span><b data-it>4,99 € / mese</b><b data-en>€4.99 / month</b><small data-it>Disdici quando vuoi</small><small data-en>Cancel anytime</small></div>
+    </div>
+  </section>
+
+  <div class="privacy">
+    <span>🔒 <b data-it>Niente account</b><b data-en>No account</b></span>
+    <span>🚫 <b data-it>Niente pubblicità</b><b data-en>No ads</b></span>
+    <span>👁️ <b data-it>Niente tracciamento</b><b data-en>No tracking</b></span>
+  </div>
+
+  <footer>
+    <span>© 2026 Davide Mattioli · Listgate</span>
+    <nav>
+      <a href="supporto.html" data-it>Supporto</a><a href="supporto.html" data-en>Support</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="mailto:listgate.app@gmail.com">listgate.app@gmail.com</a>
+    </nav>
+  </footer>
+</div>
+<script>
+  function setLang(l){
+    document.body.classList.toggle('en', l==='en');
+    document.documentElement.lang = l;
+    document.getElementById('b-it').classList.toggle('on', l==='it');
+    document.getElementById('b-en').classList.toggle('on', l==='en');
+    try{ localStorage.setItem('lang', l); }catch(e){}
+  }
+  var saved=null; try{ saved=localStorage.getItem('lang'); }catch(e){}
+  setLang(saved || ((navigator.language||'it').toLowerCase().startsWith('it') ? 'it' : 'en'));
+</script>
+</body>
+</html>
