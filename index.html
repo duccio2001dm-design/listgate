@@ -72,12 +72,26 @@
   footer nav{padding:0;gap:16px 20px;display:flex;flex-wrap:wrap}
   footer a{color:var(--t2)}
 
+  .pro-tag{display:inline-block;vertical-align:middle;margin-left:8px;background:var(--grad);color:#07080e;font-size:10.5px;font-weight:900;letter-spacing:.7px;padding:3px 8px;border-radius:999px}
+  .free-tag{display:inline-block;vertical-align:middle;margin-left:8px;background:rgba(255,255,255,.08);color:var(--t2);font-size:10.5px;font-weight:900;letter-spacing:.7px;padding:3px 8px;border-radius:999px}
+  .note{color:var(--t3);font-size:14px;max-width:560px;margin:14px auto 0}
+  .compare{max-width:760px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden}
+  .compare table{width:100%;border-collapse:collapse;font-size:15px}
+  .compare th,.compare td{padding:14px 18px;text-align:left;border-bottom:1px solid var(--line)}
+  .compare tr:last-child td{border-bottom:0}
+  .compare th{font-size:13px;color:var(--t2);text-transform:uppercase;letter-spacing:.8px;background:rgba(255,255,255,.02)}
+  .compare th:not(:first-child),.compare td:not(:first-child){text-align:center;width:110px}
+  .yes{color:var(--mint);font-weight:900}
+  .no{color:var(--t3)}
   body:not(.en) [data-en]{display:none}
   body.en [data-it]{display:none}
 
   @media (max-width:760px){
     .steps,.features{grid-template-columns:1fr}
     .pro{padding:30px 20px}
+    .compare th,.compare td{padding:12px 12px;font-size:14px}
+    .compare th:not(:first-child),.compare td:not(:first-child){width:58px;padding-left:4px;padding-right:4px}
+    .compare th{font-size:11px;letter-spacing:.4px}
   }
 </style>
 </head>
@@ -96,6 +110,8 @@
     <p class="lead" data-en>Listgate blocks the apps that distract you until you finish what matters today. The moment you're done, they unlock on their own.</p>
     <span class="badge"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.37 12.6c.02 2.43 2.13 3.24 2.16 3.25-.02.06-.34 1.15-1.11 2.28-.67.98-1.36 1.95-2.45 1.97-1.07.02-1.42-.63-2.64-.63-1.23 0-1.61.61-2.62.65-1.06.04-1.86-1.06-2.53-2.03-1.38-2-2.43-5.65-1.02-8.11.7-1.22 1.95-1.99 3.31-2.01 1.04-.02 2.01.7 2.64.7.63 0 1.81-.86 3.05-.74.52.02 1.98.21 2.92 1.59-.08.05-1.74 1.02-1.71 3.08M14.36 4.48c.56-.68.94-1.62.83-2.56-.81.03-1.79.54-2.37 1.21-.52.6-.97 1.56-.85 2.48.9.07 1.82-.46 2.39-1.13"/></svg><span data-it>Per iPhone</span><span data-en>For iPhone</span></span>
     <span class="soon" data-it>In arrivo su App Store</span>
+    <p class="note" data-it>Lista, timer, promemoria e widget sono gratis. Il blocco delle app fa parte di Listgate Pro, con 7 giorni di prova gratuita.</p>
+    <p class="note" data-en>List, timer, reminders and widgets are free. App blocking is part of Listgate Pro, with a 7-day free trial.</p>
     <span class="soon" data-en>Coming soon to the App Store</span>
   </header>
 
@@ -105,11 +121,11 @@
       <p data-it>Studiare, allenarti, leggere, suonare. Ogni attività con il suo tempo e i suoi giorni.</p>
       <p data-en>Study, train, read, practice. Each task with its own time and days.</p></div>
     <div class="step"><div class="num">2</div>
-      <h3 data-it>Inizia la giornata</h3><h3 data-en>Start your day</h3>
+      <h3 data-it>Inizia la giornata<span class="pro-tag">PRO</span></h3><h3 data-en>Start your day<span class="pro-tag">PRO</span></h3>
       <p data-it>Un tocco e le app che scegli si chiudono. Instagram, TikTok, giochi: tutto in pausa.</p>
       <p data-en>One tap and the apps you choose lock. Social, videos, games: all on hold.</p></div>
     <div class="step"><div class="num">3</div>
-      <h3 data-it>Finisci, e si sblocca</h3><h3 data-en>Finish, and it unlocks</h3>
+      <h3 data-it>Finisci, e si sblocca<span class="pro-tag">PRO</span></h3><h3 data-en>Finish, and it unlocks<span class="pro-tag">PRO</span></h3>
       <p data-it>Completa la lista con il timer a cerchio: le app tornano libere da sole. A mezzanotte si riparte.</p>
       <p data-en>Complete your list with the circular timer and your apps come back. At midnight, a fresh start.</p></div>
   </section>
@@ -121,35 +137,54 @@
 
   <section class="features">
     <div class="feat"><div class="ico">⏱️</div><div>
-      <h3 data-it>Timer a cerchio</h3><h3 data-en>Circular timer</h3>
+      <h3 data-it>Timer a cerchio<span class="free-tag">GRATIS</span></h3><h3 data-en>Circular timer<span class="free-tag">FREE</span></h3>
       <p data-it>Ogni attività ha il suo tempo. Il timer continua anche a telefono bloccato.</p>
       <p data-en>Every task has its own time. The timer keeps going even with your phone locked.</p></div></div>
     <div class="feat"><div class="ico">🛑</div><div>
-      <h3 data-it>Un tasto rosso, ma non facile</h3><h3 data-en>A red button, but not an easy one</h3>
+      <h3 data-it>Un tasto rosso, ma non facile<span class="pro-tag">PRO</span></h3><h3 data-en>A red button, but not an easy one<span class="pro-tag">PRO</span></h3>
       <p data-it>Puoi mollare, ma Listgate prova a farti cambiare idea: un messaggio, dieci secondi, una conferma.</p>
       <p data-en>You can quit, but Listgate tries to change your mind: a message, ten seconds, a confirmation.</p></div></div>
     <div class="feat"><div class="ico">🔥</div><div>
-      <h3 data-it>Serie e statistiche</h3><h3 data-en>Streaks and stats</h3>
-      <p data-it>Calendario giorno per giorno, serie di giorni completati e la tua attività più costante.</p>
-      <p data-en>Day-by-day calendar, completed-day streaks and your most consistent habit.</p></div></div>
+      <h3 data-it>Calendario e statistiche<span class="pro-tag">PRO</span></h3><h3 data-en>Calendar and stats<span class="pro-tag">PRO</span></h3>
+      <p data-it>Calendario giorno per giorno, tempo dedicato a ogni attività e la tua attività più costante. Il contatore della serie è gratis.</p>
+      <p data-en>Day-by-day calendar, time spent on each task and your most consistent habit. The streak counter is free.</p></div></div>
     <div class="feat"><div class="ico">🔔</div><div>
-      <h3 data-it>Promemoria intelligenti</h3><h3 data-en>Smart reminders</h3>
+      <h3 data-it>Promemoria intelligenti<span class="free-tag">GRATIS</span></h3><h3 data-en>Smart reminders<span class="free-tag">FREE</span></h3>
       <p data-it>Ti ricorda cosa manca la sera e ti avvisa prima di perdere la serie. Solo quando serve.</p>
       <p data-en>Reminds you what's left in the evening and before you lose your streak. Only when it matters.</p></div></div>
     <div class="feat"><div class="ico">📱</div><div>
-      <h3 data-it>Widget</h3><h3 data-en>Widgets</h3>
+      <h3 data-it>Widget<span class="free-tag">GRATIS</span></h3><h3 data-en>Widgets<span class="free-tag">FREE</span></h3>
       <p data-it>Su Home e schermata di blocco: quante cose mancano, il timer che scorre, il lucchetto.</p>
       <p data-en>On your Home and Lock Screen: what's left, the running timer, the lock.</p></div></div>
     <div class="feat"><div class="ico">🌍</div><div>
-      <h3 data-it>In 9 lingue</h3><h3 data-en>In 9 languages</h3>
+      <h3 data-it>In 9 lingue<span class="free-tag">GRATIS</span></h3><h3 data-en>In 9 languages<span class="free-tag">FREE</span></h3>
       <p data-it>Italiano, inglese, spagnolo, francese, tedesco, portoghese, giapponese, coreano e cinese.</p>
       <p data-en>English, Italian, Spanish, French, German, Portuguese, Japanese, Korean and Chinese.</p></div></div>
   </section>
 
+  <h2 class="section-title" data-it>Gratis o Pro?</h2>
+  <h2 class="section-title" data-en>Free or Pro?</h2>
+  <p class="section-sub" data-it>Puoi usare Listgate gratis per sempre. Pro aggiunge il blocco delle app e le statistiche.</p>
+  <p class="section-sub" data-en>You can use Listgate for free, forever. Pro adds app blocking and stats.</p>
+  <div class="compare"><table>
+    <thead><tr><th><span data-it>Funzione</span><span data-en>Feature</span></th><th><span data-it>Gratis</span><span data-en>Free</span></th><th>Pro</th></tr></thead>
+    <tbody>
+        <tr><td><span data-it>Lista di ogni giorno, con giorni della settimana e ripetizioni</span><span data-en>Daily list with weekdays and repeats</span></td><td class="yes">✓</td><td class="yes">✓</td></tr>
+        <tr><td><span data-it>Timer a cerchio e schermo intero</span><span data-en>Circular timer and full screen</span></td><td class="yes">✓</td><td class="yes">✓</td></tr>
+        <tr><td><span data-it>Promemoria (mattina, sera, serie a rischio, riepilogo)</span><span data-en>Reminders (morning, evening, streak, weekly)</span></td><td class="yes">✓</td><td class="yes">✓</td></tr>
+        <tr><td><span data-it>Widget per Home e schermata di blocco</span><span data-en>Home and Lock Screen widgets</span></td><td class="yes">✓</td><td class="yes">✓</td></tr>
+        <tr><td><span data-it>Contatore della serie di giorni</span><span data-en>Day streak counter</span></td><td class="yes">✓</td><td class="yes">✓</td></tr>
+        <tr><td><span data-it>Backup su iCloud</span><span data-en>iCloud backup</span></td><td class="yes">✓</td><td class="yes">✓</td></tr>
+        <tr><td><span data-it>Blocco delle app finché la lista non è finita</span><span data-en>App blocking until your list is done</span></td><td class="no">—</td><td class="yes">✓</td></tr>
+        <tr><td><span data-it>Calendario e statistiche complete</span><span data-en>Calendar and full stats</span></td><td class="no">—</td><td class="yes">✓</td></tr>
+        <tr><td><span data-it>Tutti i 6 temi di colore (gratis: 1)</span><span data-en>All 6 color themes (free: 1)</span></td><td class="no">—</td><td class="yes">✓</td></tr>
+    </tbody>
+  </table></div>
+
   <section class="pro">
     <h2>Listgate Pro</h2>
-    <p data-it>Il blocco delle app, le statistiche complete e tutti i temi di colore. Prova gratis per 7 giorni.</p>
-    <p data-en>App blocking, full stats and every color theme. Try it free for 7 days.</p>
+    <p data-it>Il blocco delle app, le statistiche complete e tutti i temi di colore. Il piano annuale include 7 giorni di prova gratuita; l'abbonamento si rinnova in automatico e si disdice quando vuoi dalle impostazioni dell'iPhone.</p>
+    <p data-en>App blocking, full stats and every color theme. The yearly plan includes a 7-day free trial; the subscription renews automatically and you can cancel anytime in your iPhone settings.</p>
     <div class="plans">
       <div class="plan"><span class="tag" style="visibility:hidden">·</span><b data-it>4,99 € / mese</b><b data-en>€4.99 / month</b><small data-it>Disdici quando vuoi</small><small data-en>Cancel anytime</small></div>
       <div class="plan"><span class="tag" data-it>2 MESI GRATIS</span><span class="tag" data-en>2 MONTHS FREE</span><b data-it>49,99 € / anno</b><b data-en>€49.99 / year</b><small data-it>7 giorni di prova gratuita</small><small data-en>7-day free trial</small></div>
